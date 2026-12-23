@@ -8,8 +8,8 @@
 <meta name="description" content="یاسین شریف د تجوید رنګونو، درېیو قاریانو او د زده کړې حالت سره.">
 <meta property="og:title" content="📖 سورة یٰسٓ — یاسین شریف">
 <meta property="og:description" content="د تجوید رنګونه، د درېیو قاریانو تلاوت او د زده کړې حالت.">
-<meta property="og:image" content="https://atalatal6468-beep.github.io/yasin/share.png">
-<meta property="og:url" content="https://atalatal6468-beep.github.io/yasin/">
+<meta property="og:image" content="https://yasin-e-sharif.github.io/share.png">
+<meta property="og:url" content="https://yasin-e-sharif.github.io/">
 <meta name="twitter:card" content="summary_large_image">
 <meta property="og:type" content="website">
 <link rel="icon" href="icon-192.png">
@@ -195,7 +195,7 @@ $('save').onclick=async()=>{
   if(!location.protocol.startsWith('http')){$('msg').textContent='بې انټرنېټه ډاونلوډ او انسټال یوازې هغه وخت کېږي چې اپ په ویبسایټ کې پورته شي.';return}
   $('save').disabled=true;
   try{
-    const app=await caches.open('yasin-app-v6'),css=$('font').href;
+    const app=await caches.open('yasin-app-v7'),css=$('font').href;
     const text=await(await fetch(css)).text();
     await app.addAll([css,...[...text.matchAll(/url\((.*?)\)/g)].map(m=>m[1])]);
     const c=await caches.open('yasin-audio');
