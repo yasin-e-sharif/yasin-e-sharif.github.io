@@ -198,7 +198,7 @@ $('save').onclick=async()=>{
   if(!location.protocol.startsWith('http')){$('msg').textContent='بې انټرنېټه ډاونلوډ او انسټال یوازې هغه وخت کېږي چې اپ په ویبسایټ کې پورته شي.';return}
   $('save').disabled=true;
   try{
-    const app=await caches.open('yasin-app-v8'),css=$('font').href;
+    const app=await caches.open('yasin-app-v9'),css=$('font').href;
     const text=await(await fetch(css)).text();
     await app.addAll([css,...[...text.matchAll(/url\((.*?)\)/g)].map(m=>m[1])]);
     const c=await caches.open('yasin-audio');
@@ -243,12 +243,14 @@ audio.addEventListener('pause',()=>lock?.release().catch(()=>{}));
 (()=>{
 const box=document.getElementById('stars'),msg=document.getElementById('rmsg');
 const paint=n=>[...box.children].forEach((b,i)=>b.textContent=i<n?'★':'☆');
-const mine=get('rating');if(mine){paint(mine);msg.textContent='ستاسو له نظره مننه.'}
+const mine=get('rating2');if(mine){paint(mine);msg.textContent='ستاسو له نظره مننه.'}
+let busy=false;
 box.onclick=e=>{
-  const b=e.target.closest('[data-s]');if(!b||get('rating'))return;
-  if(!window.goatcounter?.count){msg.textContent='ستوري ونه لېږل شول. انټرنېټ وګورئ او بیا هڅه وکړئ.';return}
-  const n=+b.dataset.s;window.goatcounter.count({path:'rating-'+n,title:n+' stars',event:true});
-  set('rating',n);paint(n);msg.textContent='ستاسو له نظره مننه.';
+  const b=e.target.closest('[data-s]');if(!b||busy||get('rating2'))return;
+  busy=true;const n=+b.dataset.s,img=new Image();msg.textContent='لېږل کېږي…';
+  img.onload=()=>{set('rating2',n);paint(n);msg.textContent='ستاسو له نظره مننه.'};
+  img.onerror=()=>{busy=false;msg.textContent='ستوري ونه لېږل شول. انټرنېټ وګورئ او بیا هڅه وکړئ.'};
+  img.src='https://yasin-e-sharif.goatcounter.com/count?p=rating-'+n+'&t='+n+'-stars&e=true&rnd='+Date.now();
 };
 addEventListener('appinstalled',()=>window.goatcounter?.count?.({path:'install',event:true}));
 })();
