@@ -1,0 +1,11 @@
+<!doctype html><html lang="ps" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>د ستورو راپور</title>
+<style>body{font-family:system-ui;max-width:500px;margin:auto;padding:20px;background:#e6edfb;color:#0a1033}.r{display:flex;align-items:center;gap:8px;margin:12px 0}.t{flex:1;height:22px;background:#fff;border-radius:12px;overflow:hidden}.t i{display:block;height:100%;background:#1552e0}.r span:first-child{width:45px}.r span:last-child{width:95px}</style></head><body>
+<h2>د ستورو راپور</h2><p id="sum">راوړل کېږي…</p><div id="g"></div>
+<script>
+const count=async p=>{const r=await fetch('https://yasin-e-sharif.goatcounter.com/counter/'+p+'.json',{cache:'no-store'});if(r.status==404)return 0;if(!r.ok)throw 0;return +String((await r.json()).count).replace(/\D/g,'')};
+Promise.all([5,4,3,2,1].map(n=>count('rating-'+n))).then(c=>{
+  const all=c.reduce((a,b)=>a+b,0),avg=all?c.reduce((a,x,i)=>a+x*(5-i),0)/all:0;
+  document.getElementById('sum').textContent=all?'ټول: '+all+' — اوسط: '+avg.toFixed(1)+' ★':'لا هېڅ ستوري نه دي ثبت شوي.';
+  document.getElementById('g').innerHTML=c.map((x,i)=>{const p=all?Math.round(x*100/all):0;return '<div class="r"><span>'+(5-i)+' ★</span><div class="t"><i style="width:'+p+'%"></i></div><span>'+p+'% ('+x+')</span></div>'}).join('');
+}).catch(()=>document.getElementById('sum').textContent='معلومات رانه غلل. د GoatCounter تنظیم او انټرنېټ وګورئ.');
+</script></body></html>

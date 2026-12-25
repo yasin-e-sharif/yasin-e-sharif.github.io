@@ -87,6 +87,7 @@ details{padding:14px}
 .page h2{border:0;border-radius:18px;background:linear-gradient(100deg,#2388ff,#0b47e8);color:#fff;box-shadow:0 8px 16px #2456e866}
 #splash{background:linear-gradient(160deg,#f7f9ff,#d5e0fb);color:#0a1033}
 #splash svg{box-sizing:border-box;width:210px;height:210px;padding:24px;border-radius:52px;background:linear-gradient(145deg,#fff,#dfe7fb);box-shadow:0 20px 40px #8ba0d8,inset 0 3px 4px #fff}
+#stars{display:flex;gap:4px}#stars button{flex:1;padding:8px 0;font-size:24px;color:#e0a100}
 </style>
 </head>
 <body class="listen">
@@ -99,6 +100,8 @@ details{padding:14px}
 <select id="spd"><option value="0.75">ورو</option><option value="1" selected>عادي سرعت</option><option value="1.25">ګړندی</option></select>
 <select id="rep"><option value="1">تکرار: ۱</option><option value="3" selected>تکرار: ۳</option><option value="5">تکرار: ۵</option><option value="10">تکرار: ۱۰</option></select>
 <b>نور</b><button id="resume" hidden>🔖 له پخواني ځایه دوام</button><button id="trb">🌐 د دې پاڼې ژباړه</button><button id="big">A+ لوی خط</button><button id="small">A− کوچنی خط</button><button id="save">⬇️ بې انټرنېټه ډاونلوډ</button><button id="inst">📲 انسټال</button><button id="share">🔗 شریکول</button>
+<b>اپ ته ستوري ورکړئ</b><div id="stars" dir="ltr"><button data-s="1" aria-label="1">☆</button><button data-s="2" aria-label="2">☆</button><button data-s="3" aria-label="3">☆</button><button data-s="4" aria-label="4">☆</button><button data-s="5" aria-label="5">☆</button></div><small id="rmsg" aria-live="polite"></small>
+<small>سرچینې او مننه: غږ <a href="https://quran.foundation/">Quran Foundation</a> (everyayah.com)، قاریان مشاري العفاسي، محمود خلیل الحصري او عبدالباسط. متن او ژباړه (عبدالولي): alquran.cloud.</small>
 <details><summary>د تجوید رنګونه</summary><div id="legend"></div></details>
 </aside>
 <p id="msg"></p>
@@ -195,7 +198,7 @@ $('save').onclick=async()=>{
   if(!location.protocol.startsWith('http')){$('msg').textContent='بې انټرنېټه ډاونلوډ او انسټال یوازې هغه وخت کېږي چې اپ په ویبسایټ کې پورته شي.';return}
   $('save').disabled=true;
   try{
-    const app=await caches.open('yasin-app-v7'),css=$('font').href;
+    const app=await caches.open('yasin-app-v8'),css=$('font').href;
     const text=await(await fetch(css)).text();
     await app.addAll([css,...[...text.matchAll(/url\((.*?)\)/g)].map(m=>m[1])]);
     const c=await caches.open('yasin-audio');
@@ -234,6 +237,21 @@ $('main').addEventListener('touchend',e=>{const t=e.changedTouches[0],dx=t.clien
 let lock;
 audio.addEventListener('play',async()=>{try{lock=await navigator.wakeLock.request('screen')}catch{}});
 audio.addEventListener('pause',()=>lock?.release().catch(()=>{}));
+</script>
+<script data-goatcounter="https://yasin-e-sharif.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script>
+(()=>{
+const box=document.getElementById('stars'),msg=document.getElementById('rmsg');
+const paint=n=>[...box.children].forEach((b,i)=>b.textContent=i<n?'★':'☆');
+const mine=get('rating');if(mine){paint(mine);msg.textContent='ستاسو له نظره مننه.'}
+box.onclick=e=>{
+  const b=e.target.closest('[data-s]');if(!b||get('rating'))return;
+  if(!window.goatcounter?.count){msg.textContent='ستوري ونه لېږل شول. انټرنېټ وګورئ او بیا هڅه وکړئ.';return}
+  const n=+b.dataset.s;window.goatcounter.count({path:'rating-'+n,title:n+' stars',event:true});
+  set('rating',n);paint(n);msg.textContent='ستاسو له نظره مننه.';
+};
+addEventListener('appinstalled',()=>window.goatcounter?.count?.({path:'install',event:true}));
+})();
 </script>
 </body>
 </html>
